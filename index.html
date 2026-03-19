@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOUBLE SHOT | Premium Coffee & Boba Bishkek</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Oswald', sans-serif; 
+            margin: 0; 
+            /* НОВЫЙ ФОН: Текстура кофейных зерен + боковое свечение */
+            background-color: #0d0d0d; 
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(197, 160, 89, 0.08) 0%, transparent 40%), /* Левое свечение */
+                radial-gradient(circle at 90% 80%, rgba(197, 160, 89, 0.08) 0%, transparent 40%), /* Правое свечение */
+                url('https://images.unsplash.com/photo-1595434091143-b375ace5d468?q=80&w=2000&auto=format&fit=crop'); /* Текстура зерен */
+            background-size: cover, cover, 150px 150px; /* Размер текстуры */
+            background-attachment: fixed; /* Текстура не движется при скролле */
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Шапка с более глубоким затемнением */
+        header { 
+            height: 55vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=2070&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            border-bottom: 2px solid #c5a059;
+            padding: 0 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        header h1 { 
+            font-size: 55px; 
+            margin: 0; 
+            letter-spacing: 12px; 
+            text-transform: uppercase;
+            color: #c5a059; /* Золотой акцент */
+            text-shadow: 0 0 20px rgba(197, 160, 89, 0.4);
+        }
+        header p { margin: 10px 0 0; opacity: 0.9; font-size: 16px; letter-spacing: 4px; text-transform: uppercase; }
+
+        .container { 
+            padding: 50px 20px 140px; 
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* НОВЫЕ КАРТОЧКИ: Эффект "Стеклянного Кофе" (Glassmorphism) */
+        .card { 
+            background: rgba(21, 21, 21, 0.5); /* Полупрозрачные */
+            backdrop-filter: blur(10px); /* Размытие фона за карточкой */
+            -webkit-backdrop-filter: blur(10px);
+            margin-bottom: 35px;
+            border: 1px solid rgba(255,255,255,0.08); /* Очень тонкая белая рамка */
+            transition: 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        
+        .card:hover { 
+            border-color: #c5a059; 
+            transform: translateY(-10px); 
+            box-shadow: 0 20px 60px rgba(197, 160, 89, 0.3); 
+        }
+        
+        .card img { 
+            width: 100%; 
+            display: block; 
+            transition: 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+        .card:hover img { transform: scale(1.05); }
+
+        .card-info { 
+            padding: 25px; 
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            font-weight: bold;
+            color: rgba(255,255,255,0.9);
+            background: rgba(0,0,0,0.2);
+        }
+
+        /* Кнопки Навигации (Брутальные, как раньше) */
+        .nav-block {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 40px;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-radius: 18px;
+            transition: 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            font-size: 17px;
+            box-shadow: 5px 5px 20px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .btn-2gis { 
+            background: linear-gradient(135deg, #8bc34a 0%, #60a000 100%);
+            color: white;
+            box-shadow: 0 5px 25px rgba(96, 160, 0, 0.5);
+        }
+        .btn-2gis:hover { transform: translateY(-5px); box-shadow: 0 15px 45px rgba(96, 160, 0, 0.8); }
+
+        .btn-insta { 
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+            color: white;
+            box-shadow: 0 5px 25px rgba(220, 39, 67, 0.5);
+        }
+        .btn-insta:hover { transform: translateY(-5px); box-shadow: 0 15px 45px rgba(220, 39, 67, 0.8); }
+
+        /* Плавающая кнопка WhatsApp */
+        .btn-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px; 
+            background-color: #25d366; 
+            color: white;
+            padding: 20px 35px;
+            border-radius: 100px; 
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 17px;
+            box-shadow: 0 15px 50px rgba(37, 211, 102, 0.7); 
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .btn-wa:hover { transform: scale(1.1) translateY(-5px); box-shadow: 0 20px 60px rgba(37, 211, 102, 0.9); }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>DOUBLE SHOT</h1>
+        <p>Крепкий кофе. Чистый вкус.</p>
+        <div style="font-size: 14px; margin-top: 25px; color: #c5a059; letter-spacing: 3px; font-weight: bold;">📍 ТЦ БУМ ЗАПАД | 1 ЭТАЖ</div>
+    </header>
+
+    <div class="container">
+        
+        <div class="card">
+            <img src="1.jpg.jpeg">
+            <div class="card-info">БАБЛ ТИ</div>
+        </div>
+
+        <div class="card">
+            <img src="2.jpg.jpeg">
+            <div class="card-info">МОЛОЧНЫЕ КОКТЕЙЛИ</div>
+        </div>
+
+        <div class="card">
+            <img src="3.jpg.jpeg">
+            <div class="card-info">КОФЕ</div>
+        </div>
+
+        <div class="nav-block">
+            <a href="https://2gis.kg/bishkek/search/Double%20Shot%20Бум%20Запад" target="_blank" class="btn-action btn-2gis">
+                📍 МАРШРУТ В 2ГИС
+            </a>
+            <a href="https://www.instagram.com/doubleshot_bishkek/" target="_blank" class="btn-action btn-insta">
+                📸 НАШ INSTAGRAM
+            </a>
+        </div>
+
+        <p style="text-align: center; margin-top: 60px; color: #555; font-size: 12px; letter-spacing: 4px; text-transform: uppercase; font-weight: bold;">
+            ЖДЕМ ВАС ЕЖЕДНЕВНО 10:00 - 22:00
+        </p>
+    </div>
+
+    <a href="https://wa.me/996999130199" class="btn-wa">
+        💬 ЗАКАЗАТЬ ДОСТАВКУ
+    </a>
+
+</body>
+</html>
